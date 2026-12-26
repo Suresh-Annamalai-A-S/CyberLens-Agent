@@ -6,7 +6,7 @@ import {
   LogOut,
   Menu,
   RotateCcw,
-  Shield,
+  ScanSearch,
   UserCheck,
   X,
 } from 'lucide-react';
@@ -54,10 +54,10 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className="row-between">
             <div className="brand-mark">
               <div className="brand-icon">
-                <Shield size={16} />
+                <ScanSearch size={16} />
               </div>
               <div>
-                <div className="brand-name">{APP_CONFIG.projectName}</div>
+                <div className="brand-name" style={{ letterSpacing: '0.06em' }}>{APP_CONFIG.projectName}</div>
                 <div className="brand-sub">Cyber Patrolling &amp; Intel</div>
               </div>
             </div>

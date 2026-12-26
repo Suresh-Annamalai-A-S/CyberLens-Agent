@@ -38,8 +38,8 @@ export function ReassessmentAltScreen() {
           <h1 className="screen-title">Adaptive Reassessment & Alternative Strategy</h1>
           <p className="screen-subtitle">
             {wasRejected
-              ? 'Because the Investigating Officer rejected the initial URL correlation proposal, TRACEINTEL reassessed the remaining case evidence and formulated an alternative analytical path.'
-              : 'Because URL correlation returned no exact watchlist match, TRACEINTEL reassessed the unresolved information gap and pivoted to an independently assessable financial lead.'}
+              ? 'Because the Investigating Officer rejected the initial URL correlation proposal, CyberLens AI reassessed the remaining case evidence and formulated an alternative analytical path.'
+              : 'Because URL correlation returned no exact watchlist match, CyberLens AI reassessed the unresolved information gap and pivoted to an independently assessable financial lead.'}
           </p>
         </div>
         <span className="badge badge-correlation">

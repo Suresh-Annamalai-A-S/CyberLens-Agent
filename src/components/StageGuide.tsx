@@ -108,13 +108,19 @@ export function StageGuide({ screenId }: StageGuideProps) {
               <p className="cer-block-text">{guide.result}</p>
             </div>
             <div>
-              <div className="cer-block-label">5. What to Understand</div>
+              <div className="cer-block-label">5. What It Establishes</div>
               <p className="cer-block-text" style={{ color: '#e6c280' }}>
                 {guide.takeaway}
               </p>
             </div>
             <div>
-              <div className="cer-block-label">6. What You Can Do Next</div>
+              <div className="cer-block-label">6. Limitations &amp; Boundaries</div>
+              <p className="cer-block-text" style={{ color: 'var(--text-muted)' }}>
+                {guide.limitations || 'Simulated synthetic demonstration only; verify independently through authorised channels before consequential action.'}
+              </p>
+            </div>
+            <div style={{ gridColumn: '1 / -1', borderTop: '1px solid var(--border-subtle)', paddingTop: 8 }}>
+              <div className="cer-block-label">7. What You Can Do Next</div>
               <p className="cer-block-text" style={{ color: 'var(--text-primary)' }}>
                 {guide.nextStep}
               </p>

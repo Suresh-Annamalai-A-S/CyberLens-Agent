@@ -44,7 +44,7 @@ export function ProcessingView({
         <Loader2
           size={18}
           color="var(--accent)"
-          style={{ animation: 'traceintel-spin 900ms linear infinite' }}
+          style={{ animation: 'cyberlens-spin 900ms linear infinite' }}
         />
         <span className="mono" style={{ fontSize: 11, color: 'var(--accent)', letterSpacing: '0.08em' }}>
           {operationCode} · SIMULATED OPERATION

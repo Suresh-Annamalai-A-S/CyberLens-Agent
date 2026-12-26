@@ -137,7 +137,7 @@ export const EVIDENCE_RECORDS: EvidenceRecord[] = [
       },
       {
         timestamp: '15 May 2026, 10:32 IST',
-        actor: 'TRACEINTEL (Sim)',
+        actor: 'CyberLens AI (Sim)',
         action: 'Structured indicator extraction executed',
       },
     ],
@@ -185,7 +185,7 @@ export const EVIDENCE_RECORDS: EvidenceRecord[] = [
       },
       {
         timestamp: '15 May 2026, 11:02 IST',
-        actor: 'TRACEINTEL (Sim)',
+        actor: 'CyberLens AI (Sim)',
         action: 'Cross-referenced against REF-FIN-SET-02 (upon approval)',
       },
     ],
@@ -833,7 +833,7 @@ export const INITIAL_OPERATION_HISTORY: OperationHistoryEntry[] = [
     operationCode: 'OP-SYS-001',
     title: 'Synthetic Patrol & Case Workspace Ready',
     timestamp: '15 May 2026, 09:40 IST',
-    actor: 'TRACEINTEL (Sim)',
+    actor: 'CyberLens AI (Sim)',
     category: 'Patrolling',
     status: 'Completed — Intake',
     summary:
@@ -873,7 +873,7 @@ export const FURTHER_RECOMMENDATIONS = [
     title: 'Electronic Record Certificate Preparation (BSA 2023 Sec. 63)',
     rationale:
       'If original electronic files are relied upon in formal proceedings, obtain the required electronic-record certificates from the appropriate custodian/responsible person.',
-    legalBoundary: 'TRACEINTEL cannot generate, authenticate, or sign statutory certificates.',
+    legalBoundary: 'CyberLens AI cannot generate, authenticate, or sign statutory certificates.',
   },
 ];
 
@@ -906,7 +906,7 @@ export const ALTERNATIVE_STRATEGY_OPTIONS = [
     title: 'Website Blocking / Takedown Action',
     status: 'Not Permitted in Tool',
     rationale:
-      'TRACEINTEL does not block or take down websites. Blocking/takedown requires applicable legal authority and authorised orders (e.g. Section 69A IT Act process where applicable).',
+      'CyberLens AI does not block or take down websites. Blocking/takedown requires applicable legal authority and authorised orders (e.g. Section 69A IT Act process where applicable).',
     recommended: false,
   },
 ];

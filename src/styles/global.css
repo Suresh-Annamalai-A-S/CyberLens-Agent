@@ -1,5 +1,5 @@
 /* =====================================================================
-   TRACEINTEL — Investigative Workbench Design System
+   CyberLens AI — Investigative Workbench Design System
    Dark navy/slate intelligence aesthetic. Crisp borders, dense clarity,
    zero neon glows, zero consumer gradients, full @media print support.
    ===================================================================== */
@@ -1103,7 +1103,7 @@ a {
 }
 
 /* ---------- Simulated Processing Indicator ---------- */
-@keyframes traceintel-spin {
+@keyframes cyberlens-spin {
   from {
     transform: rotate(0deg);
   }

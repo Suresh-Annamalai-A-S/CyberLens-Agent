@@ -233,7 +233,7 @@ export function UrlAnalysisScreen() {
             <div style={{ fontSize: 12 }}>
               <strong>Indicator Note:</strong> Even a positive URL match would remain an
               investigative lead, not proof of operator identity. Here, the inconclusive URL check
-              prompts TRACEINTEL to re-evaluate the remaining submitted record (EVD-003).
+              prompts CyberLens AI to re-evaluate the remaining submitted record (EVD-003). Direct access to <span className="mono">{CASE_INFO.candidateUrl}</span> previously encountered a challenge gate (CAPTCHA / Cloudflare-style interstitial) — recorded as restricted and <strong>never bypassed</strong>.
             </div>
           </div>
 

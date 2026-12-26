@@ -1,24 +1,26 @@
 /**
  * Central application configuration.
- * All product identity strings, simulation labels, and demo auth hints
- * live here so the working name and theme text remain editable in one place.
+ * Official project identity, simulation labels, and demo auth hints
+ * live here so visible branding remains completely consistent.
  */
 export const APP_CONFIG = {
-  projectName: 'TRACEINTEL',
-  themeLabel: 'CYBER PATROLLING & DIGITAL INTELLIGENCE',
-  subtitle: 'Cyber Patrolling & Digital Intelligence Workbench',
+  projectName: 'CyberLens AI',
+  themeLabel: 'AUTOMATED CYBER PATROLLING & DIGITAL INTELLIGENCE',
+  subtitle: 'Automated Cyber Patrolling & Digital Intelligence',
   fullDescription:
-    'An Agentic AI-Based Cyber Patrolling and Digital Intelligence Correlation System',
-  unitLabel: 'Cyber Crime Wing — Concept Prototype',
-  officerRole: 'Investigating Officer · Cyber Crime Wing',
+    'CyberLens AI — Automated Cyber Patrolling & Digital Intelligence',
+  abstractSummary:
+    'AI-assisted cyber patrolling and digital intelligence platform supporting authorised cybercrime personnel through structured intelligence assessment, explainable website risk analysis, scam network mapping, duplicate complaint detection, and evidence-linked reporting.',
+  unitLabel: 'Authorised Cyber Investigation — Concept Prototype',
+  officerRole: 'Investigating Officer · Cyber Crime Unit (Demo)',
   officerBadgeId: 'CCW-IO-041',
-  hackathonLabel: 'TN Police Hackathon 2026–2027',
-  version: 'v3.0-concept',
+  hackathonLabel: 'Concept Prototype · Hackathon Edition',
+  version: 'v4.0-concept',
   simulationBadge: 'SIMULATED PROTOTYPE · SYNTHETIC DATA ONLY',
   dossierDisclaimer:
     'SIMULATED PROTOTYPE OUTPUT — FOR AUTHORISED OFFICER REVIEW AND REFERENCE.',
   legalFooter:
-    'Draft concept prototype only. No real authentication, live patrolling, external APIs, personal data, or statutory certificates. Authorised officer retains all decision authority.',
+    'Hosted web prototype using synthetic data only (not local-only or live-connected). No real authentication, external threat feeds, CAPTCHA/Cloudflare bypassing, or automated takedowns.',
   closingPrinciple:
     'Intelligence without compromising privacy. Automation without losing accountability.',
 } as const;
@@ -29,13 +31,13 @@ export const APP_CONFIG = {
  */
 export const DEMO_AUTH_CONFIG = {
   officerId: 'CCW-IO-041',
-  password: 'TRACE-DEMO-2026',
+  password: 'CLENS-DEMO-2026',
   mfaCode: '482910',
   maxMfaAttempts: 3,
   mfaLockSeconds: 15,
   sessionDurationLabel: '30 min (Simulated)',
   disclosure:
-    'DEMONSTRATION ACCESS ONLY: Credentials, MFA verification, identity checks, and RBAC policy evaluations below are simulated client-side. No real password, OTP, or police credential is collected or transmitted.',
+    'DEMONSTRATION ACCESS ONLY: Credentials, MFA verification, identity checks, and RBAC policy evaluations below are simulated client-side. No real password, OTP, or officer credential is collected or transmitted.',
 } as const;
 
 export const RELIABILITY_META = {
@@ -111,7 +113,7 @@ export const SCREEN_META = [
     code: 'CP-01',
     number: 1,
     group: 'Cyber Patrolling Intelligence',
-    title: 'Cyber Patrolling & Digital Intelligence Operations Desk',
+    title: 'CyberLens AI Operations Desk',
     shortTitle: 'Operations Desk',
     phase: 'UNDERSTAND',
   },
@@ -133,11 +135,47 @@ export const SCREEN_META = [
     shortTitle: 'Indicator Register',
     phase: 'EVALUATE',
   },
+  {
+    id: 'risk_scoring',
+    code: 'CP-04',
+    number: 4,
+    group: 'Cyber Patrolling Intelligence',
+    title: 'Intelligent Website Risk Scoring',
+    shortTitle: 'Website Risk Scoring',
+    phase: 'EVALUATE',
+  },
+  {
+    id: 'concept_overview',
+    code: 'CP-05',
+    number: 5,
+    group: 'Cyber Patrolling Intelligence',
+    title: 'Platform Concept & Boundaries',
+    shortTitle: 'About CyberLens AI',
+    phase: 'UNDERSTAND',
+  },
   // Group: Digital Intelligence Analysis
   {
-    id: 'correlation_review',
+    id: 'scam_network',
     code: 'DI-01',
-    number: 4,
+    number: 6,
+    group: 'Digital Intelligence Analysis',
+    title: 'Scam Network Mapping',
+    shortTitle: 'Scam Network Map',
+    phase: 'EVALUATE',
+  },
+  {
+    id: 'duplicate_detection',
+    code: 'DI-02',
+    number: 7,
+    group: 'Digital Intelligence Analysis',
+    title: 'Automatic Duplicate Complaint Detection',
+    shortTitle: 'Duplicate Detection',
+    phase: 'EVALUATE',
+  },
+  {
+    id: 'correlation_review',
+    code: 'DI-03',
+    number: 8,
     group: 'Digital Intelligence Analysis',
     title: 'Correlation & Lead Review',
     shortTitle: 'Correlation Review',
@@ -145,17 +183,17 @@ export const SCREEN_META = [
   },
   {
     id: 'intake',
-    code: 'DI-02',
-    number: 5,
+    code: 'DI-04',
+    number: 9,
     group: 'Digital Intelligence Analysis',
-    title: 'Case Intake (TNCCW-DEMO-001)',
+    title: 'Complaint & Case Intake (TNCCW-DEMO-001)',
     shortTitle: 'Case Intake',
     phase: 'UNDERSTAND',
   },
   {
     id: 'extraction',
-    code: 'DI-03',
-    number: 6,
+    code: 'DI-05',
+    number: 10,
     group: 'Digital Intelligence Analysis',
     title: 'Information Extraction',
     shortTitle: 'Extraction',
@@ -163,8 +201,8 @@ export const SCREEN_META = [
   },
   {
     id: 'assessment',
-    code: 'DI-04',
-    number: 7,
+    code: 'DI-06',
+    number: 11,
     group: 'Digital Intelligence Analysis',
     title: 'Case Understanding & Assessment',
     shortTitle: 'Assessment',
@@ -172,8 +210,8 @@ export const SCREEN_META = [
   },
   {
     id: 'planning',
-    code: 'DI-05',
-    number: 8,
+    code: 'DI-07',
+    number: 12,
     group: 'Digital Intelligence Analysis',
     title: 'Adaptive Investigation Planning',
     shortTitle: 'Adaptive Plan',
@@ -181,8 +219,8 @@ export const SCREEN_META = [
   },
   {
     id: 'url_analysis',
-    code: 'DI-06',
-    number: 9,
+    code: 'DI-08',
+    number: 13,
     group: 'Digital Intelligence Analysis',
     title: 'URL Correlation Analysis',
     shortTitle: 'URL Analysis',
@@ -190,8 +228,8 @@ export const SCREEN_META = [
   },
   {
     id: 'reassessment_alt',
-    code: 'DI-07',
-    number: 10,
+    code: 'DI-09',
+    number: 14,
     group: 'Digital Intelligence Analysis',
     title: 'Adaptive Reassessment & Alternative Strategy',
     shortTitle: 'Reassess & Pivot',
@@ -199,8 +237,8 @@ export const SCREEN_META = [
   },
   {
     id: 'txn_analysis',
-    code: 'DI-08',
-    number: 11,
+    code: 'DI-10',
+    number: 15,
     group: 'Digital Intelligence Analysis',
     title: 'Transaction Correlation Analysis',
     shortTitle: 'Txn Analysis',
@@ -208,8 +246,8 @@ export const SCREEN_META = [
   },
   {
     id: 'reassessment_final',
-    code: 'DI-09',
-    number: 12,
+    code: 'DI-11',
+    number: 16,
     group: 'Digital Intelligence Analysis',
     title: 'Investigation Reassessment',
     shortTitle: 'Reassessment',
@@ -219,7 +257,7 @@ export const SCREEN_META = [
   {
     id: 'evidence_register',
     code: 'EI-01',
-    number: 13,
+    number: 17,
     group: 'Evidence Intelligence',
     title: 'Primary Evidence Register',
     shortTitle: 'Evidence Register',
@@ -228,7 +266,7 @@ export const SCREEN_META = [
   {
     id: 'relationships',
     code: 'EI-02',
-    number: 14,
+    number: 18,
     group: 'Evidence Intelligence',
     title: 'Evidence Relationship & Traceability',
     shortTitle: 'Relationship Analysis',
@@ -237,7 +275,7 @@ export const SCREEN_META = [
   {
     id: 'dossier',
     code: 'EI-03',
-    number: 15,
+    number: 19,
     group: 'Evidence Intelligence',
     title: 'Evidence Intelligence & Dossier',
     shortTitle: 'Dossier Generation',
@@ -246,7 +284,7 @@ export const SCREEN_META = [
   {
     id: 'officer_review',
     code: 'EI-04',
-    number: 16,
+    number: 20,
     group: 'Evidence Intelligence',
     title: 'Investigating Officer Review',
     shortTitle: 'Officer Review',
@@ -256,7 +294,7 @@ export const SCREEN_META = [
   {
     id: 'security_audit',
     code: 'SA-01',
-    number: 17,
+    number: 21,
     group: 'Security and Audit',
     title: 'Session Security, Access History & Audit Log',
     shortTitle: 'Session & Audit',

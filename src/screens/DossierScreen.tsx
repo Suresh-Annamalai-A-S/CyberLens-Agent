@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   AlertTriangle,
   Download,
@@ -18,12 +19,19 @@ import {
   INITIAL_ASSESSMENT,
   TIMELINE_EVENTS,
 } from '../data/caseData';
+import {
+  DUPLICATE_CANDIDATES,
+  WEBSITE_RISK_ASSESSMENTS,
+} from '../data/cyberlensData';
 import { CORRELATION_LEADS, INDICATOR_REGISTER } from '../data/patrolData';
 import { useInvestigation } from '../state/InvestigationContext';
 import { exportDraftDossier } from '../utils/exportDossier';
 
 export function DossierScreen() {
   const { state, navigate, openEvidenceModal, openReferenceModal } = useInvestigation();
+  const [takedownDraft, setTakedownDraft] = useState(
+    `DRAFT ONLY — NOT SUBMITTED\nSubject: Proposed review request for suspected impersonation domain ${CASE_INFO.candidateUrl}\nCase Reference: ${CASE_INFO.reference}\nObserved Basis: Domain mismatch vs official baseline ${CASE_INFO.legitimateDomain} (EVD-002, REF-ENT-SET-03); approved advisory INT-2026-101.\nAccess Restriction: Challenge interstitial (CAPTCHA/Cloudflare-style) recorded — not bypassed.\nRequired Action: Authorised officer review and lawful statutory process prior to any external submission.`
+  );
 
   const reviewBadge = (findingId: string) => {
     const rev = state.findingReviews[findingId]?.status || 'pending_review';
@@ -510,6 +518,46 @@ export function DossierScreen() {
         {/* 12. Supporting Evidence References */}
         <section className="dossier-section">
           <h3 className="dossier-section-title">12. Supporting Evidence &amp; Reference Index</h3>
+          <div className="grid-2" style={{ marginBottom: 14, gap: 12 }}>
+            <div className="adaptive-node">
+              <div className="mono" style={{ fontSize: 10, color: '#f0be6a', marginBottom: 4 }}>
+                WEBSITE RISK ASSESSMENT &amp; ACCESS RESTRICTIONS
+              </div>
+              <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
+                <strong style={{ color: 'var(--text-primary)' }}>{WEBSITE_RISK_ASSESSMENTS[0].domain}</strong>:{' '}
+                {WEBSITE_RISK_ASSESSMENTS[0].computedScore}/{WEBSITE_RISK_ASSESSMENTS[0].availableMaxScore} evaluable pts ({WEBSITE_RISK_ASSESSMENTS[0].priorityTier}).{' '}
+                Access status: <em>{WEBSITE_RISK_ASSESSMENTS[0].accessRestriction.status}</em>. Risk score prioritises review only — not proof of crime.
+              </div>
+            </div>
+            <div className="adaptive-node">
+              <div className="mono" style={{ fontSize: 10, color: 'var(--accent)', marginBottom: 4 }}>
+                DUPLICATE COMPLAINT DETECTION (OFFICER DISPOSITION)
+              </div>
+              <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
+                {DUPLICATE_CANDIDATES.map((d) => (
+                  <div key={d.id}>
+                    <span className="mono" style={{ color: 'var(--text-primary)' }}>{d.referenceId}</span>:{' '}
+                    {(state.duplicateReviews[d.id] || d.defaultStatus).replace(/_/g, ' ')}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div style={{ marginBottom: 14 }}>
+            <label htmlFor="takedown-draft" className="field-label">
+              Editable Proposed Takedown Documentation Note (Draft Only — Not Submitted Automatically)
+            </label>
+            <textarea
+              id="takedown-draft"
+              rows={7}
+              className="textarea mono"
+              style={{ fontSize: 11.5 }}
+              value={takedownDraft}
+              onChange={(e) => setTakedownDraft(e.target.value)}
+            />
+          </div>
+
           <div className="row-wrap" style={{ gap: 8 }}>
             {EVIDENCE_RECORDS.map((ev) => (
               <button

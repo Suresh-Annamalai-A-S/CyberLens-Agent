@@ -1,21 +1,29 @@
 import {
   ArrowRight,
+  CopyCheck,
   Database,
   Eye,
+  Gauge,
   GitBranch,
   History,
+  Info,
+  Network,
   Radar,
   ShieldCheck,
 } from 'lucide-react';
 import { ReliabilityBadge } from '../components/ReliabilityBadge';
 import { APP_CONFIG } from '../data/config';
-import { CASE_INFO, EVIDENCE_RECORDS } from '../data/caseData';
+import { CASE_INFO } from '../data/caseData';
+import {
+  DUPLICATE_CANDIDATES,
+  FOUR_PRINCIPLES,
+  WEBSITE_RISK_ASSESSMENTS,
+  WORKFLOW_CHAIN,
+} from '../data/cyberlensData';
 import {
   CORRELATION_LEADS,
   INDICATOR_REGISTER,
   INTEL_RECORDS,
-  OFFICER_PROFILE,
-  SECURITY_BOUNDARIES,
 } from '../data/patrolData';
 import { useInvestigation } from '../state/InvestigationContext';
 import type { IntelReviewStatus } from '../types/investigation';
@@ -44,65 +52,165 @@ export function OpsDeskScreen() {
       <div className="screen-header">
         <div>
           <div className="screen-kicker">
-            CP-01 · {APP_CONFIG.themeLabel} · Primary Landing Desk
+            CP-01 · {APP_CONFIG.projectName} · {APP_CONFIG.themeLabel}
           </div>
           <h1 className="screen-title">
-            Cyber Patrolling & Digital Intelligence Operations Desk
+            {APP_CONFIG.projectName} Operations Desk
           </h1>
           <p className="screen-subtitle">
-            Central workbench for reviewing <strong>approved synthetic intelligence feeds</strong>,
-            examining candidate digital indicators, evaluating cross-record leads, and launching
-            human-guided adaptive investigations. No unrestricted surveillance or active scanning.
+            Connected workspace uniting complaint intake, approved cyber-patrolling intelligence,
+            explainable website risk scoring, scam network mapping, duplicate complaint detection,
+            and human-reviewed dossier reporting.
           </p>
         </div>
         <div className="row-wrap">
           <button
             type="button"
             className="btn"
-            onClick={() => navigate('intel_queue')}
+            onClick={() => navigate('concept_overview')}
           >
-            <Radar size={14} />
-            Open Intelligence Queue
+            <Info size={14} />
+            About {APP_CONFIG.projectName}
           </button>
           <button
             type="button"
             className="btn btn-primary"
-            onClick={() => navigate('intake')}
+            onClick={() => navigate('risk_scoring')}
           >
-            Open Active Case ({CASE_INFO.reference})
+            <Gauge size={14} />
+            Website Risk Scoring
             <ArrowRight size={14} />
           </button>
         </div>
       </div>
 
-      {/* Operational summary tiles — factual counts only */}
+      {/* Connected 10-Stage CyberLens AI Workflow Chain */}
+      <div className="panel panel-accent">
+        <div className="panel-header">
+          <h2 className="panel-title">Connected End-to-End Investigation Workflow</h2>
+          <span className="mono muted" style={{ fontSize: 10 }}>CLICK ANY STAGE TO OPEN</span>
+        </div>
+        <div className="panel-body-compact">
+          <div className="row-wrap" style={{ gap: 6 }}>
+            {WORKFLOW_CHAIN.map((step, idx) => (
+              <div key={step.label} className="row" style={{ gap: 6 }}>
+                <button
+                  type="button"
+                  className="filter-pill"
+                  style={{
+                    fontSize: 11,
+                    borderColor: step.screenId === 'ops_desk' ? 'var(--accent-border)' : undefined,
+                    color: step.screenId === 'ops_desk' ? 'var(--accent)' : undefined,
+                    fontWeight: step.screenId === 'ops_desk' ? 600 : 500,
+                  }}
+                  onClick={() => navigate(step.screenId)}
+                >
+                  <span className="mono muted" style={{ marginRight: 5, fontSize: 9.5 }}>
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  {step.label}
+                </button>
+                {idx < WORKFLOW_CHAIN.length - 1 && (
+                  <span className="muted" style={{ fontSize: 10 }}>→</span>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Operational summary tiles — core CyberLens AI capabilities */}
       <div className="grid-4">
-        <div className="stat-tile">
-          <div className="stat-label">Approved Intel Records</div>
+        <button
+          type="button"
+          className="stat-tile"
+          style={{ textAlign: 'left', cursor: 'pointer' }}
+          onClick={() => navigate('intel_queue')}
+        >
+          <div className="stat-label">Approved Intel Queue</div>
           <div className="stat-value mono">{INTEL_RECORDS.length} Records</div>
           <div className="stat-note">{pendingIntelCount} pending human triage</div>
-        </div>
-        <div className="stat-tile">
-          <div className="stat-label">Digital Indicators</div>
-          <div className="stat-value mono">{INDICATOR_REGISTER.length} Entries</div>
-          <div className="stat-note">URL · Domain · Email · Phone · Acc · Ref</div>
-        </div>
-        <div className="stat-tile">
-          <div className="stat-label">Correlation Leads</div>
+        </button>
+        <button
+          type="button"
+          className="stat-tile"
+          style={{ textAlign: 'left', cursor: 'pointer', borderColor: 'var(--status-amber-border)' }}
+          onClick={() => navigate('risk_scoring')}
+        >
+          <div className="stat-label">Top Site Risk Review</div>
           <div className="stat-value mono" style={{ color: '#f0be6a' }}>
-            {CORRELATION_LEADS.length} Reviewed
+            {WEBSITE_RISK_ASSESSMENTS[0].computedScore} / {WEBSITE_RISK_ASSESSMENTS[0].availableMaxScore}
           </div>
-          <div className="stat-note">Leads only — not proof of guilt</div>
-        </div>
-        <div className="stat-tile">
-          <div className="stat-label">Authorised Active Case</div>
+          <div className="stat-note">acme-bank-support.test (20 pts N/A)</div>
+        </button>
+        <button
+          type="button"
+          className="stat-tile"
+          style={{ textAlign: 'left', cursor: 'pointer' }}
+          onClick={() => navigate('scam_network')}
+        >
+          <div className="stat-label">Scam Network Map</div>
           <div className="stat-value mono" style={{ fontSize: 15.5, color: 'var(--accent)' }}>
-            {CASE_INFO.reference}
+            Evidence-Driven
           </div>
-          <div className="stat-note">
-            {EVIDENCE_RECORDS.length} evidence records · {OFFICER_PROFILE.officerId}
+          <div className="stat-note">Exact links vs. unlinked records</div>
+        </button>
+        <button
+          type="button"
+          className="stat-tile"
+          style={{ textAlign: 'left', cursor: 'pointer' }}
+          onClick={() => navigate('duplicate_detection')}
+        >
+          <div className="stat-label">Duplicate Detection</div>
+          <div className="stat-value mono">{DUPLICATE_CANDIDATES.length} Compared</div>
+          <div className="stat-note">1 exact ref lead (not auto-merged)</div>
+        </button>
+      </div>
+
+      {/* Quick Feature Strip for new CyberLens AI capabilities */}
+      <div className="grid-3">
+        <button
+          type="button"
+          className="adaptive-node"
+          style={{ textAlign: 'left', cursor: 'pointer', borderColor: 'var(--status-amber-border)' }}
+          onClick={() => navigate('risk_scoring')}
+        >
+          <div className="row" style={{ gap: 7, marginBottom: 4 }}>
+            <Gauge size={14} color="#f0be6a" />
+            <strong style={{ fontSize: 12.5, color: 'var(--text-primary)' }}>Intelligent Risk Scoring</strong>
           </div>
-        </div>
+          <div style={{ fontSize: 11.5, color: 'var(--text-secondary)' }}>
+            Inspect observed vs. inferred factors, unavailable WHOIS data, and logged CAPTCHA/Cloudflare restrictions.
+          </div>
+        </button>
+        <button
+          type="button"
+          className="adaptive-node"
+          style={{ textAlign: 'left', cursor: 'pointer', borderColor: 'var(--accent-border)' }}
+          onClick={() => navigate('scam_network')}
+        >
+          <div className="row" style={{ gap: 7, marginBottom: 4 }}>
+            <Network size={14} color="var(--accent)" />
+            <strong style={{ fontSize: 12.5, color: 'var(--text-primary)' }}>Scam Network Mapping</strong>
+          </div>
+          <div style={{ fontSize: 11.5, color: 'var(--text-secondary)' }}>
+            Explore evidence-backed links across TNCCW-DEMO-001, PRIOR-SYN-089, and official baselines.
+          </div>
+        </button>
+        <button
+          type="button"
+          className="adaptive-node"
+          style={{ textAlign: 'left', cursor: 'pointer', borderColor: 'var(--status-green-border)' }}
+          onClick={() => navigate('duplicate_detection')}
+        >
+          <div className="row" style={{ gap: 7, marginBottom: 4 }}>
+            <CopyCheck size={14} color="var(--status-green)" />
+            <strong style={{ fontSize: 12.5, color: 'var(--text-primary)' }}>Duplicate Complaint Detection</strong>
+          </div>
+          <div style={{ fontSize: 11.5, color: 'var(--text-secondary)' }}>
+            Compare exact matching fields across prior complaints with human-controlled verification status.
+          </div>
+        </button>
       </div>
 
       {/* A. Intelligence Review Queue */}
@@ -387,12 +495,15 @@ export function OpsDeskScreen() {
         </div>
       </div>
 
-      {/* 4 Core Principles strip */}
+      {/* 4 Core Principles integrated directly into the workflow */}
       <div className="grid-4">
-        {SECURITY_BOUNDARIES.map((b) => (
-          <div key={b.principle} className="stat-tile" style={{ background: 'var(--bg-panel-subtle)' }}>
-            <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-primary)' }}>
-              {b.principle}
+        {FOUR_PRINCIPLES.map((b) => (
+          <div key={b.name} className="stat-tile" style={{ background: 'var(--bg-panel-subtle)' }}>
+            <div style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--text-primary)' }}>
+              {b.name}
+            </div>
+            <div className="mono" style={{ fontSize: 9.5, color: 'var(--accent)', marginTop: 2 }}>
+              {b.where}
             </div>
             <div style={{ fontSize: 11.5, color: 'var(--text-secondary)', marginTop: 4 }}>
               {b.detail}

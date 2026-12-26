@@ -9,6 +9,10 @@ export type ScreenId =
   | 'ops_desk'
   | 'intel_queue'
   | 'indicator_register'
+  | 'risk_scoring'
+  | 'concept_overview'
+  | 'scam_network'
+  | 'duplicate_detection'
   | 'correlation_review'
   | 'intake'
   | 'extraction'
@@ -23,6 +27,12 @@ export type ScreenId =
   | 'dossier'
   | 'officer_review'
   | 'security_audit';
+
+export type DuplicateReviewStatus =
+  | 'pending_review'
+  | 'related_lead'
+  | 'keep_separate'
+  | 'needs_more_info';
 
 export type ReasoningPhase =
   | 'UNDERSTAND'
@@ -255,6 +265,7 @@ export interface InvestigationState {
   visitedScreens: ScreenId[];
   selectedIntelId: string | null;
   intelReviews: Record<string, IntelReviewStatus>;
+  duplicateReviews: Record<string, DuplicateReviewStatus>;
   intakeProcessed: boolean;
   extractionConfirmed: boolean;
   urlStrategyOutcome: UrlStrategyOutcome;

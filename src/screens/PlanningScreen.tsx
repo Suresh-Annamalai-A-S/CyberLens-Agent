@@ -45,7 +45,7 @@ export function PlanningScreen() {
           </div>
           <h1 className="screen-title">Adaptive Investigation Planning</h1>
           <p className="screen-subtitle">
-            TRACEINTEL does not execute a fixed script. Based on the current case state, it
+            CyberLens AI does not execute a fixed script. Based on the current case state, it
             proposes the highest-context analytical step for Investigating Officer approval — and
             reassesses if rejected or inconclusive.
           </p>

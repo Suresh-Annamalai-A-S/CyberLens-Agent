@@ -2,8 +2,10 @@ import { createContext, useContext, useMemo, useState, type ReactNode } from 're
 import { FINDINGS_DATA, INITIAL_OPERATION_HISTORY } from '../data/caseData';
 import { DEMO_AUTH_CONFIG } from '../data/config';
 import { ACCESS_CASE_LIST, INITIAL_INTEL_REVIEWS } from '../data/patrolData';
+import { INITIAL_DUPLICATE_REVIEWS } from '../data/cyberlensData';
 import type {
   AuthStageId,
+  DuplicateReviewStatus,
   FindingReviewStatus,
   IntelReviewStatus,
   InvestigationState,
@@ -34,6 +36,7 @@ function getInitialState(): InvestigationState {
     visitedScreens: ['ops_desk'],
     selectedIntelId: 'INT-2026-101',
     intelReviews: { ...INITIAL_INTEL_REVIEWS },
+    duplicateReviews: { ...INITIAL_DUPLICATE_REVIEWS },
     intakeProcessed: false,
     extractionConfirmed: false,
     urlStrategyOutcome: 'not_started',
@@ -86,6 +89,7 @@ interface InvestigationContextValue {
   navigate: (screen: ScreenId) => void;
   selectIntelRecord: (intelId: string, recordAudit?: boolean) => void;
   updateIntelReview: (intelId: string, status: IntelReviewStatus) => void;
+  updateDuplicateReview: (dupId: string, refId: string, status: DuplicateReviewStatus) => void;
   // Investigation workflow
   markIntakeProcessed: () => void;
   confirmExtraction: () => void;
@@ -457,6 +461,32 @@ export function InvestigationProvider({ children }: { children: ReactNode }) {
     }));
   };
 
+  const updateDuplicateReview = (
+    dupId: string,
+    refId: string,
+    status: DuplicateReviewStatus
+  ) => {
+    const labels: Record<DuplicateReviewStatus, string> = {
+      pending_review: 'Pending Review',
+      related_lead: 'Related Lead (Not Merged)',
+      keep_separate: 'Kept Separate',
+      needs_more_info: 'Needs More Info',
+    };
+    setState((prev) => ({
+      ...prev,
+      duplicateReviews: { ...prev.duplicateReviews, [dupId]: status },
+      operationHistory: appendLog(prev.operationHistory, {
+        operationCode: 'DUP-REV-01',
+        title: `Duplicate Check ${refId} → ${labels[status]}`,
+        actor: prev.authenticatedOfficerId || DEMO_AUTH_CONFIG.officerId,
+        category: 'Review',
+        status: 'Officer Review Updated',
+        summary: `Officer recorded duplicate-detection disposition for ${refId} as ${labels[status]}. Complaints remain unmerged.`,
+        sourceRef: refId,
+      }),
+    }));
+  };
+
   // ---------- Investigation Workflow (Preserved) ----------
   const markIntakeProcessed = () => {
     setState((prev) => ({
@@ -467,7 +497,7 @@ export function InvestigationProvider({ children }: { children: ReactNode }) {
         : appendLog(prev.operationHistory, {
             operationCode: 'OP-EXT-001',
             title: 'Structured Information Extraction Initiated',
-            actor: 'TRACEINTEL (Sim)',
+            actor: 'CyberLens AI (Sim)',
             category: 'Analysis',
             status: 'Completed — Intake',
             summary:
@@ -524,7 +554,7 @@ export function InvestigationProvider({ children }: { children: ReactNode }) {
         : appendLog(prev.operationHistory, {
             operationCode: 'OP-URL-001',
             title: 'URL Correlation Executed — No Exact Match',
-            actor: 'TRACEINTEL (Sim)',
+            actor: 'CyberLens AI (Sim)',
             category: 'Analysis',
             status: 'Completed — No Exact Match',
             summary:
@@ -577,7 +607,7 @@ export function InvestigationProvider({ children }: { children: ReactNode }) {
         : appendLog(prev.operationHistory, {
             operationCode: 'OP-TXN-001',
             title: 'Transaction Correlation Completed — Potential Match',
-            actor: 'TRACEINTEL (Sim)',
+            actor: 'CyberLens AI (Sim)',
             category: 'Analysis',
             status: 'Completed — Potential Correlation',
             summary:
@@ -675,6 +705,7 @@ export function InvestigationProvider({ children }: { children: ReactNode }) {
       navigate,
       selectIntelRecord,
       updateIntelReview,
+      updateDuplicateReview,
       markIntakeProcessed,
       confirmExtraction,
       approveUrlAnalysis,

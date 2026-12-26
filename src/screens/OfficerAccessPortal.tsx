@@ -10,6 +10,7 @@ import {
   EyeOff,
   KeyRound,
   Lock,
+  ScanSearch,
   Shield,
   ShieldCheck,
   Terminal,
@@ -145,10 +146,10 @@ export function OfficerAccessPortal() {
       <header className="auth-topbar">
         <div className="brand-mark">
           <div className="brand-icon">
-            <Shield size={16} />
+            <ScanSearch size={16} />
           </div>
           <div>
-            <div className="brand-name">{APP_CONFIG.projectName}</div>
+            <div className="brand-name" style={{ letterSpacing: '0.06em' }}>{APP_CONFIG.projectName}</div>
             <div className="brand-sub">{APP_CONFIG.themeLabel}</div>
           </div>
         </div>
@@ -188,10 +189,10 @@ export function OfficerAccessPortal() {
                     Stage 00 · Authorised Personnel Entry (Simulated)
                   </div>
                   <h1 style={{ margin: '0 0 6px', fontSize: 21, fontWeight: 600 }}>
-                    Cyber Crime Wing Officer Access Portal
+                    {APP_CONFIG.projectName} Officer Access Portal
                   </h1>
                   <p style={{ margin: '0 0 18px', fontSize: 12.5, color: 'var(--text-secondary)' }}>
-                    {APP_CONFIG.fullDescription}. Entry is restricted to simulated authorised
+                    {APP_CONFIG.abstractSummary} Entry is restricted to simulated authorised
                     officer credentials prior to opening the Operations Desk.
                   </p>
 
@@ -296,7 +297,7 @@ export function OfficerAccessPortal() {
                   </div>
 
                   <div style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>
-                    No real Tamil Nadu Police seals, endorsements, or official credentials are
+                    No real police or government seals, endorsements, or official credentials are
                     represented. Prototype attempts logged locally:{' '}
                     <span className="mono">{state.authFailureCount}</span> failed login(s).
                   </div>

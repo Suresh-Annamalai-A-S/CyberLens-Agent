@@ -2,8 +2,10 @@ import { AppShell } from './components/AppShell';
 import { EvidenceModal } from './components/EvidenceModal';
 import { OperationDrawer } from './components/OperationDrawer';
 import { AssessmentScreen } from './screens/AssessmentScreen';
+import { ConceptOverviewScreen } from './screens/ConceptOverviewScreen';
 import { CorrelationReviewScreen } from './screens/CorrelationReviewScreen';
 import { DossierScreen } from './screens/DossierScreen';
+import { DuplicateDetectionScreen } from './screens/DuplicateDetectionScreen';
 import { EvidenceRegisterScreen } from './screens/EvidenceRegisterScreen';
 import { ExtractionScreen } from './screens/ExtractionScreen';
 import { IndicatorRegisterScreen } from './screens/IndicatorRegisterScreen';
@@ -16,6 +18,8 @@ import { PlanningScreen } from './screens/PlanningScreen';
 import { ReassessmentAltScreen } from './screens/ReassessmentAltScreen';
 import { ReassessmentFinalScreen } from './screens/ReassessmentFinalScreen';
 import { RelationshipsScreen } from './screens/RelationshipsScreen';
+import { RiskScoringScreen } from './screens/RiskScoringScreen';
+import { ScamNetworkScreen } from './screens/ScamNetworkScreen';
 import { SecurityAuditScreen } from './screens/SecurityAuditScreen';
 import { TxnAnalysisScreen } from './screens/TxnAnalysisScreen';
 import { UrlAnalysisScreen } from './screens/UrlAnalysisScreen';
@@ -31,6 +35,14 @@ function ScreenRouter() {
       return <IntelQueueScreen />;
     case 'indicator_register':
       return <IndicatorRegisterScreen />;
+    case 'risk_scoring':
+      return <RiskScoringScreen />;
+    case 'concept_overview':
+      return <ConceptOverviewScreen />;
+    case 'scam_network':
+      return <ScamNetworkScreen />;
+    case 'duplicate_detection':
+      return <DuplicateDetectionScreen />;
     case 'correlation_review':
       return <CorrelationReviewScreen />;
     case 'intake':

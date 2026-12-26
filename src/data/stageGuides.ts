@@ -7,16 +7,92 @@ export interface StageGuideEntry {
   operation: string;
   result: string;
   takeaway: string;
+  limitations?: string;
   nextStep: string;
   terms?: { term: string; meaning: string }[];
 }
 
 /**
- * Central plain-English guide for every operational screen in TRACEINTEL.
+ * Central plain-English guide for every operational screen in CyberLens AI.
  * Supports progressive disclosure: concise 1-line summary by default,
- * expandable 6-point operational brief + essential term definitions on demand.
+ * expandable 7-point operational brief + essential term definitions on demand.
  */
 export const STAGE_GUIDES: Record<ScreenId, StageGuideEntry> = {
+  risk_scoring: {
+    oneLine:
+      'Explainable factor-by-factor risk breakdown prioritising candidate websites for review while marking unavailable data honestly.',
+    examined:
+      'Candidate websites acme-bank-support.test and reward-claim-demo.test across approved passive indicators.',
+    why:
+      'Officers need transparent prioritisation explaining WHY a site warrants review instead of an opaque single number.',
+    operation:
+      'Rule-based scoring separating Observed Facts, Inferred Risk Signals, and Unavailable Data (e.g. offline WHOIS).',
+    result:
+      'acme-bank-support.test receives 68/80 evaluable pts (20 unavailable); reward-claim-demo.test receives 12/55 (45 unavailable).',
+    takeaway:
+      'Supports triage priority ONLY — not proof of criminal activity. CAPTCHA/Cloudflare restrictions are logged, never bypassed.',
+    limitations:
+      'Live WHOIS registration recency and real-time threat-intelligence APIs are disconnected in this offline synthetic demo.',
+    nextStep:
+      'Inspect individual factors, then click Open Scam Network Map to inspect documented cross-record links.',
+    terms: [
+      { term: 'Access Restriction', meaning: 'A CAPTCHA, Cloudflare challenge, or login wall that prevents inspection; recorded honestly and never bypassed.' },
+    ],
+  },
+  concept_overview: {
+    oneLine:
+      'Full project abstract, 6-step workflow, 4 guiding principles, and exact separation of implemented, simulated, and proposed capabilities.',
+    examined:
+      'Platform architecture, privacy boundaries, and operational prohibitions.',
+    why:
+      'Evaluators and officers must clearly distinguish what works in this prototype from future controlled-local production architecture.',
+    operation:
+      'Read-only reference documentation.',
+    result:
+      'Transparent maturity matrix separating Implemented, Simulated, Proposed Future, and Explicitly Excluded items.',
+    takeaway:
+      'This hosted web prototype uses synthetic data only — it does not claim to be local-only or guarantee zero leakage.',
+    limitations:
+      'Concept overview only; live police-system integrations and local air-gapped inference are future roadmap capabilities.',
+    nextStep:
+      'Return to Operations Desk or open Website Risk Scoring to explore the connected investigation.',
+  },
+  scam_network: {
+    oneLine:
+      'Evidence-driven map connecting only records that share verified source references — keeping unlinked alerts visibly separate.',
+    examined:
+      'TNCCW-DEMO-001, PRIOR-SYN-089, DIGEST-SYN-221, candidate sites, baseline acme-bank.test, and payment reference ACC-DEMO-002.',
+    why:
+      'Visualising verified links helps officers spot repeated payment or domain references quickly without inventing unsupported connections.',
+    operation:
+      'Interactive relationship graph distinguishing Exact Key Matches, Domain Mismatches, and Unlinked Mentions.',
+    result:
+      'ACC-DEMO-002 connects TNCCW-DEMO-001 and PRIOR-SYN-089; DIGEST-SYN-221 stays visibly disconnected.',
+    takeaway:
+      'A shared indicator is an investigative lead ONLY — never proof of common ownership, coordination, or guilt.',
+    limitations:
+      'Does not connect acme-bank-support.test operator identity to ACC-DEMO-002 because supporting evidence is absent.',
+    nextStep:
+      'Click any node or edge to inspect supporting records, then click Open Duplicate Detection.',
+  },
+  duplicate_detection: {
+    oneLine:
+      'Compares incoming complaint TNCCW-DEMO-001 against prior synthetic complaints across URLs, phones, UPI, emails, and transactions.',
+    examined:
+      'Prior records PRIOR-SYN-089, DIGEST-SYN-221, and BULL-SYN-044.',
+    why:
+      'Spotting exact overlaps saves effort while preventing erroneous merging of unrelated complaints that merely use similar words.',
+    operation:
+      'Field-by-field comparison with explicit officer verification controls (never auto-merges complaints).',
+    result:
+      'PRIOR-SYN-089 shows 1 exact match (ACC-DEMO-002); DIGEST-SYN-221 is thematic only; BULL-SYN-044 has zero overlap.',
+    takeaway:
+      'Duplicate flagging requires human review and does not declare two incidents share the same perpetrator.',
+    limitations:
+      'Missing KYC, email headers, and UPI identifiers prevent confirming whether incidents involve the same actor.',
+    nextStep:
+      'Assign a disposition to each prior record, then proceed to Correlation & Lead Review.',
+  },
   ops_desk: {
     oneLine:
       'Starting hub showing approved intelligence records, key digital clues, and your assigned case (TNCCW-DEMO-001).',
@@ -152,7 +228,7 @@ export const STAGE_GUIDES: Record<ScreenId, StageGuideEntry> = {
     examined:
       'Current open questions, available digital indicators (acme-bank-support.test and ACC-DEMO-002), and permitted analysis options.',
     why:
-      'TRACEINTEL adapts to context and officer judgment rather than forcing every case through the same rigid script.',
+      'CyberLens AI adapts to context and officer judgment rather than forcing every case through the same rigid script.',
     operation:
       'Human-in-the-loop planning gate proposing OP-URL-001 (URL Correlation Analysis) with visible reasons, expected value, and limitations.',
     result:
@@ -180,7 +256,7 @@ export const STAGE_GUIDES: Record<ScreenId, StageGuideEntry> = {
     takeaway:
       'Absence from a watchlist never proves a website is safe or legitimate — new scam sites are frequently unlisted.',
     nextStep:
-      'Click Continue to Adaptive Reassessment to see how TRACEINTEL pivots using the remaining transaction clue.',
+      'Click Continue to Adaptive Reassessment to see how CyberLens AI pivots using the remaining transaction clue.',
   },
   reassessment_alt: {
     oneLine:
