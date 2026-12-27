@@ -1665,6 +1665,96 @@ a {
   }
 }
 
+/* ---------- Unified 7-Stage Adaptive Workflow Backbone ---------- */
+.backbone-strip {
+  padding: 8px 22px 7px;
+  background: var(--bg-panel-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.backbone-stages {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.stage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-root);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+}
+
+.stage-pill:hover {
+  border-color: var(--accent-border);
+  color: var(--text-primary);
+}
+
+.stage-pill.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.stage-pill.done {
+  border-color: var(--status-green-border);
+  color: #79d3aa;
+}
+
+.stage-pill.paused {
+  border-color: var(--status-amber);
+  background: var(--status-amber-soft);
+  color: #f0be6a;
+}
+
+.stage-pill-num {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.06);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.stage-pill.active .stage-pill-num {
+  background: var(--accent);
+  color: #07101d;
+}
+
+.cycle-micro {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  padding: 1px 5px;
+  border-radius: 2px;
+}
+
+.cycle-micro.active {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.cycle-micro.done {
+  color: var(--status-green);
+}
+
 /* ---------- Progressive-Disclosure Stage Guide (V3 UX) ---------- */
 .stage-guide {
   margin-bottom: 16px;

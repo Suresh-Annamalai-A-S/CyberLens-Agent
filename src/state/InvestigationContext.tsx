@@ -49,6 +49,11 @@ function getInitialState(): InvestigationState {
     findingReviews: buildInitialReviews(),
     reviewCompleted: false,
     reviewCompletedAt: null,
+    assessmentPaused: false,
+    pauseReason: '',
+    additionalOfficerInfo: '',
+    infoGapFlagged: false,
+    reassessCount: 0,
   };
 }
 
@@ -101,6 +106,10 @@ interface InvestigationContextValue {
   setAlternateOptionInspected: (optionId: string | null) => void;
   updateFindingReview: (findingId: string, status: FindingReviewStatus, note?: string) => void;
   completeOfficerReview: () => void;
+  toggleAssessmentPaused: (paused: boolean, reason?: string) => void;
+  submitAdditionalOfficerInfo: (info: string) => void;
+  setInfoGapFlagged: (flagged: boolean) => void;
+  triggerReassessmentLoop: (fromStage: string) => void;
   resetDemo: () => void;
   // Modals / Drawer
   evidenceModal: EvidenceModalTarget;
@@ -668,6 +677,7 @@ export function InvestigationProvider({ children }: { children: ReactNode }) {
       ...prev,
       reviewCompleted: true,
       reviewCompletedAt: formatDemoTime(),
+      assessmentPaused: false,
       operationHistory: appendLog(prev.operationHistory, {
         operationCode: 'OP-REV-FINAL',
         title: 'Officer Review Session Recorded (Draft Only)',
@@ -675,10 +685,76 @@ export function InvestigationProvider({ children }: { children: ReactNode }) {
         category: 'Review',
         status: 'Officer Review Updated',
         summary:
-          'Completed prototype officer review of draft dossier TNCCW-DEMO-001. No statutory filing or external submission performed.',
+          'Completed prototype officer review of draft dossier TNCCW-DEMO-001. Only accepted findings flow to outcome recommendations.',
         sourceRef: 'TNCCW-DEMO-001',
       }),
     }));
+  };
+
+  const toggleAssessmentPaused = (paused: boolean, reason = 'Awaiting additional officer information.') => {
+    setState((prev) => ({
+      ...prev,
+      assessmentPaused: paused,
+      pauseReason: paused ? reason : '',
+      operationHistory: appendLog(prev.operationHistory, {
+        operationCode: paused ? 'LOOP-PAUSE' : 'LOOP-RESUME',
+        title: paused ? 'Investigation Assessment Paused by Officer' : 'Investigation Assessment Resumed',
+        actor: prev.authenticatedOfficerId || DEMO_AUTH_CONFIG.officerId,
+        category: 'Review',
+        status: 'Session Event',
+        summary: paused
+          ? `Decision loop paused assessment: "${reason}". No further automated steps will run.`
+          : 'Officer resumed adaptive investigation workflow.',
+        sourceRef: 'TNCCW-DEMO-001',
+      }),
+    }));
+  };
+
+  const submitAdditionalOfficerInfo = (info: string) => {
+    const clean = info.trim();
+    if (!clean) return;
+    setState((prev) => ({
+      ...prev,
+      additionalOfficerInfo: clean,
+      infoGapFlagged: false,
+      assessmentPaused: false,
+      pauseReason: '',
+      operationHistory: appendLog(prev.operationHistory, {
+        operationCode: 'LOOP-INFO',
+        title: 'Additional Officer Context Supplied',
+        actor: prev.authenticatedOfficerId || DEMO_AUTH_CONFIG.officerId,
+        category: 'Analysis',
+        status: 'Completed — Intake',
+        summary: `Officer supplied additional context for adaptive evaluation: "${clean.slice(0, 120)}"`,
+        sourceRef: 'TNCCW-DEMO-001',
+      }),
+    }));
+  };
+
+  const setInfoGapFlagged = (flagged: boolean) => {
+    setState((prev) => ({ ...prev, infoGapFlagged: flagged }));
+  };
+
+  const triggerReassessmentLoop = (fromStage: string) => {
+    setState((prev) => ({
+      ...prev,
+      reassessCount: prev.reassessCount + 1,
+      assessmentPaused: false,
+      currentScreen: 'planning',
+      visitedScreens: prev.visitedScreens.includes('planning')
+        ? prev.visitedScreens
+        : [...prev.visitedScreens, 'planning'],
+      operationHistory: appendLog(prev.operationHistory, {
+        operationCode: 'LOOP-REASSESS',
+        title: `Reassessment Loop → Stage 4 (from ${fromStage})`,
+        actor: prev.authenticatedOfficerId || DEMO_AUTH_CONFIG.officerId,
+        category: 'Analysis',
+        status: 'Reassessment Logged',
+        summary: `Officer initiated adaptive reassessment cycle #${prev.reassessCount + 1} returning from ${fromStage} to Stage 4 (Adaptive Analysis Strategy).`,
+        sourceRef: 'TNCCW-DEMO-001',
+      }),
+    }));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const resetDemo = () => {
@@ -716,6 +792,10 @@ export function InvestigationProvider({ children }: { children: ReactNode }) {
       setAlternateOptionInspected,
       updateFindingReview,
       completeOfficerReview,
+      toggleAssessmentPaused,
+      submitAdditionalOfficerInfo,
+      setInfoGapFlagged,
+      triggerReassessmentLoop,
       resetDemo,
       evidenceModal,
       openEvidenceModal: (id: string) => setEvidenceModal({ kind: 'evidence', id }),

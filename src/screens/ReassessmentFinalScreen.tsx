@@ -10,7 +10,7 @@ import { CASE_INFO, FINDINGS_DATA, INITIAL_ASSESSMENT } from '../data/caseData';
 import { useInvestigation } from '../state/InvestigationContext';
 
 export function ReassessmentFinalScreen() {
-  const { state, navigate } = useInvestigation();
+  const { state, navigate, triggerReassessmentLoop } = useInvestigation();
 
   const urlSummary =
     state.urlStrategyOutcome === 'rejected_by_officer'
@@ -204,13 +204,14 @@ export function ReassessmentFinalScreen() {
       <ActionBar
         backLabel="Transaction Analysis"
         onBack={() => navigate('txn_analysis')}
-        summaryText="Reassessment complete for current demo scope. Review primary evidence records and full traceability next."
+        summaryText="Continue / Reassess loop: return to Stage 4 to evaluate another strategy, inspect Scam Network Map, or advance to Stage 6."
         secondaryAction={{
-          label: 'Revisit Adaptive Planning',
-          onClick: () => navigate('planning'),
+          label: 'Reassess → Stage 4 Strategy',
+          onClick: () => triggerReassessmentLoop('Stage 5'),
+          variant: 'amber',
         }}
-        primaryLabel="Open Evidence Register"
-        onPrimary={() => navigate('evidence_register')}
+        primaryLabel="Open Scam Network Map"
+        onPrimary={() => navigate('scam_network')}
       />
     </div>
   );

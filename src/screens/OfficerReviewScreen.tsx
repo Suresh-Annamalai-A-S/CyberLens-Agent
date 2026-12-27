@@ -22,6 +22,8 @@ export function OfficerReviewScreen() {
     navigate,
     updateFindingReview,
     completeOfficerReview,
+    toggleAssessmentPaused,
+    triggerReassessmentLoop,
     openEvidenceModal,
     resetDemo,
   } = useInvestigation();
@@ -264,11 +266,18 @@ export function OfficerReviewScreen() {
       <ActionBar
         backLabel="Complete Dossier"
         onBack={() => navigate('dossier')}
-        summaryText="You may return to Adaptive Planning for additional analysis or restart the demonstration."
+        summaryText="Only Accepted findings proceed to recommendations for authorised outcomes. Competent authority retains takedown/legal action."
         secondaryAction={{
-          label: 'Return to Adaptive Planning',
-          onClick: () => navigate('planning'),
+          label: state.assessmentPaused ? 'Resume Assessment' : 'Pause Assessment',
+          onClick: () =>
+            toggleAssessmentPaused(
+              !state.assessmentPaused,
+              'Paused at Stage 7 Officer Review pending additional verification.'
+            ),
+          variant: 'amber',
         }}
+        primaryLabel="Rejected? Reassess Stage 4"
+        onPrimary={() => triggerReassessmentLoop('Stage 7')}
       />
     </div>
   );

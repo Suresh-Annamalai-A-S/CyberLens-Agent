@@ -10,11 +10,12 @@ import {
   UserCheck,
   X,
 } from 'lucide-react';
-import { APP_CONFIG, NAV_GROUPS, REASONING_PHASES, SCREEN_META } from '../data/config';
+import { APP_CONFIG, NAV_GROUPS, SCREEN_META } from '../data/config';
 import { CASE_INFO } from '../data/caseData';
 import { useInvestigation } from '../state/InvestigationContext';
 import type { ScreenId } from '../types/investigation';
 import { StageGuide } from './StageGuide';
+import { WorkflowBackbone } from './WorkflowBackbone';
 
 export function AppShell({ children }: { children: ReactNode }) {
   const {
@@ -44,8 +45,6 @@ export function AppShell({ children }: { children: ReactNode }) {
     navigate(id);
     setSidebarOpen(false);
   };
-
-  const activePhaseIdx = REASONING_PHASES.indexOf(currentMeta.phase);
 
   return (
     <div className="app-shell">
@@ -176,31 +175,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         </header>
 
-        <div className="cycle-strip no-print">
-          <div className="cycle-steps" aria-label="Adaptive reasoning cycle">
-            {REASONING_PHASES.map((phase, idx) => (
-              <div key={phase} className="row" style={{ gap: 6 }}>
-                <span
-                  className={`cycle-step ${
-                    phase === currentMeta.phase
-                      ? 'active'
-                      : idx < activePhaseIdx
-                        ? 'done'
-                        : ''
-                  }`}
-                >
-                  {phase}
-                </span>
-                {idx < REASONING_PHASES.length - 1 && (
-                  <span className="cycle-arrow">→</span>
-                )}
-              </div>
-            ))}
-          </div>
-          <div className="cycle-context">
-            {APP_CONFIG.themeLabel} · {CASE_INFO.reference}
-          </div>
-        </div>
+        <WorkflowBackbone activePhase={currentMeta.phase} />
 
         <main className="content-area">
           <StageGuide screenId={state.currentScreen} />

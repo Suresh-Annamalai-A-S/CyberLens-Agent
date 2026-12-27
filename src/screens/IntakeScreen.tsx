@@ -204,6 +204,16 @@ export function IntakeScreen() {
                 </div>
               </div>
 
+              <div className="callout callout-green">
+                <div style={{ fontSize: 12 }}>
+                  <strong>Stage 1 Mandatory Info Check:</strong> Case Ref, Incident Classification,
+                  Complainant Account (<span className="mono">EVD-001</span>), Screenshot (
+                  <span className="mono">EVD-002</span>), and Transaction Extract (
+                  <span className="mono">EVD-003</span>) are present. Ready for Stage 2 extraction
+                  &amp; duplicate detection.
+                </div>
+              </div>
+
               <div className="callout callout-amber">
                 <AlertTriangle
                   size={15}

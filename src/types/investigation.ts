@@ -38,8 +38,11 @@ export type ReasoningPhase =
   | 'UNDERSTAND'
   | 'EVALUATE'
   | 'DECIDE'
-  | 'EXECUTE'
-  | 'REASSESS';
+  | 'CHECK PERMISSIONS'
+  | 'ANALYSE'
+  | 'VERIFY'
+  | 'UPDATE STATE'
+  | 'ADAPT';
 
 export type ReliabilityCategory =
   | 'source_information'
@@ -278,4 +281,9 @@ export interface InvestigationState {
   findingReviews: Record<string, OfficerReviewState>;
   reviewCompleted: boolean;
   reviewCompletedAt: string | null;
+  assessmentPaused: boolean;
+  pauseReason: string;
+  additionalOfficerInfo: string;
+  infoGapFlagged: boolean;
+  reassessCount: number;
 }

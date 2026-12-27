@@ -3,13 +3,16 @@ import {
   AlertTriangle,
   ArrowRight,
   CheckCircle2,
+  Gauge,
   GitBranch,
+  Lock,
   ShieldCheck,
   XCircle,
 } from 'lucide-react';
 import { ActionBar } from '../components/ActionBar';
 import { ReliabilityBadge } from '../components/ReliabilityBadge';
 import { CASE_INFO, REJECTION_REASONS } from '../data/caseData';
+import { WEBSITE_RISK_ASSESSMENTS } from '../data/cyberlensData';
 import { useInvestigation } from '../state/InvestigationContext';
 
 export function PlanningScreen() {
@@ -384,6 +387,67 @@ export function PlanningScreen() {
               <strong>Two Ways to See Adaptation:</strong> Either <em>Approve</em> OP-URL-001 to
               observe an inconclusive result trigger replanning, or <em>Reject</em> it directly to
               see the planner immediately pivot to Transaction Relationship Analysis.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Stage 4 Integrated Capability: Risk Scoring + Explicit Permission Policy Check */}
+      <div className="grid-2">
+        <div className="panel panel-amber">
+          <div className="panel-header">
+            <h3 className="panel-title">
+              <Gauge size={14} color="#f0be6a" />
+              Stage 4 Input — Intelligent Website Risk Scoring
+            </h3>
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => navigate('risk_scoring')}
+            >
+              Inspect Factors
+            </button>
+          </div>
+          <div className="panel-body-compact stack-sm" style={{ fontSize: 12 }}>
+            <div className="row-between">
+              <span className="mono" style={{ color: 'var(--text-primary)', fontWeight: 600 }}>
+                {WEBSITE_RISK_ASSESSMENTS[0].domain}
+              </span>
+              <span className="badge badge-correlation">
+                {WEBSITE_RISK_ASSESSMENTS[0].computedScore} / {WEBSITE_RISK_ASSESSMENTS[0].availableMaxScore} avail pts
+              </span>
+            </div>
+            <div style={{ color: 'var(--text-secondary)' }}>
+              20 pts unavailable (offline WHOIS). Access restriction logged:{' '}
+              <strong>CAPTCHA / Cloudflare challenge — not bypassed</strong>. Score prioritises
+              review only; never proof of crime.
+            </div>
+          </div>
+        </div>
+
+        <div className="panel">
+          <div className="panel-header">
+            <h3 className="panel-title">
+              <Lock size={14} color="var(--accent)" />
+              Policy &amp; Permission Gate (Agent Cannot Self-Grant)
+            </h3>
+          </div>
+          <div className="panel-body-compact stack-sm" style={{ fontSize: 11.5 }}>
+            <div className="row-between">
+              <span>OP-URL-001 (Passive Synthetic Watchlist Check)</span>
+              <span className="badge badge-validated" style={{ fontSize: 9.5 }}>PERMITTED</span>
+            </div>
+            <div className="row-between">
+              <span>OP-TXN-001 (Authorised Synthetic Ledger Correlation)</span>
+              <span className="badge badge-validated" style={{ fontSize: 9.5 }}>PERMITTED</span>
+            </div>
+            <div className="row-between">
+              <span>CAPTCHA / Cloudflare / Login Bypass</span>
+              <span className="badge badge-unresolved" style={{ fontSize: 9.5 }}>BLOCKED</span>
+            </div>
+            <div className="row-between">
+              <span>Automated Website Takedown / Blocking</span>
+              <span className="badge badge-unresolved" style={{ fontSize: 9.5 }}>BLOCKED</span>
             </div>
           </div>
         </div>

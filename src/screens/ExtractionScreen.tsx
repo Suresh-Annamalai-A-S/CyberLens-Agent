@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { CheckCircle2, Eye, FileSearch, Link2 } from 'lucide-react';
+import { CheckCircle2, CopyCheck, Eye, FileSearch, Link2 } from 'lucide-react';
 import { ActionBar } from '../components/ActionBar';
 import { ReliabilityBadge, ReliabilityLegend } from '../components/ReliabilityBadge';
 import { COMPLAINT_SEGMENTS, EXTRACTED_INDICATORS } from '../data/caseData';
+import { DUPLICATE_CANDIDATES } from '../data/cyberlensData';
 import { useInvestigation } from '../state/InvestigationContext';
 
 export function ExtractionScreen() {
@@ -211,6 +212,33 @@ export function ExtractionScreen() {
               </div>
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* Integrated Stage 2 Capability: Automatic Duplicate Complaint Detection */}
+      <div className="panel panel-amber">
+        <div className="panel-header">
+          <h3 className="panel-title">
+            <CopyCheck size={14} color="#f0be6a" />
+            Stage 2 Integrated Check — Automatic Duplicate Complaint Detection
+          </h3>
+          <button
+            type="button"
+            className="btn btn-sm"
+            onClick={() => navigate('duplicate_detection')}
+          >
+            Open Full Comparison ({DUPLICATE_CANDIDATES.length})
+          </button>
+        </div>
+        <div className="panel-body-compact row-between" style={{ gap: 12, fontSize: 12 }}>
+          <div style={{ color: 'var(--text-secondary)' }}>
+            Compared extracted indicators against <strong style={{ color: 'var(--text-primary)' }}>{DUPLICATE_CANDIDATES.length} prior synthetic complaints</strong>.{' '}
+            <span className="mono" style={{ color: '#f0be6a' }}>PRIOR-SYN-089</span> shows an exact match on{' '}
+            <span className="mono">ACC-DEMO-002</span> (status:{' '}
+            <strong>{(state.duplicateReviews['DUP-001'] || 'related_lead').replace(/_/g, ' ')}</strong>
+            ). Never auto-merged or treated as proof of same perpetrator.
+          </div>
+          <span className="badge badge-correlation">1 Exact Ref Lead</span>
         </div>
       </div>
 

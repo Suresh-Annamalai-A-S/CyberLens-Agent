@@ -224,7 +224,7 @@ export const SCREEN_META = [
     group: 'Digital Intelligence Analysis',
     title: 'URL Correlation Analysis',
     shortTitle: 'URL Analysis',
-    phase: 'EXECUTE',
+    phase: 'ANALYSE',
   },
   {
     id: 'reassessment_alt',
@@ -233,7 +233,7 @@ export const SCREEN_META = [
     group: 'Digital Intelligence Analysis',
     title: 'Adaptive Reassessment & Alternative Strategy',
     shortTitle: 'Reassess & Pivot',
-    phase: 'REASSESS',
+    phase: 'ADAPT',
   },
   {
     id: 'txn_analysis',
@@ -242,7 +242,7 @@ export const SCREEN_META = [
     group: 'Digital Intelligence Analysis',
     title: 'Transaction Correlation Analysis',
     shortTitle: 'Txn Analysis',
-    phase: 'EXECUTE',
+    phase: 'ANALYSE',
   },
   {
     id: 'reassessment_final',
@@ -251,7 +251,7 @@ export const SCREEN_META = [
     group: 'Digital Intelligence Analysis',
     title: 'Investigation Reassessment',
     shortTitle: 'Reassessment',
-    phase: 'REASSESS',
+    phase: 'ADAPT',
   },
   // Group: Evidence Intelligence
   {
@@ -306,6 +306,61 @@ export const REASONING_PHASES = [
   'UNDERSTAND',
   'EVALUATE',
   'DECIDE',
-  'EXECUTE',
-  'REASSESS',
+  'CHECK PERMISSIONS',
+  'ANALYSE',
+  'VERIFY',
+  'UPDATE STATE',
+  'ADAPT',
+] as const;
+
+export const SEVEN_STAGE_WORKFLOW = [
+  {
+    stage: 1,
+    short: 'Intake',
+    capability: 'Complaint Intake',
+    targetScreen: 'intake' as const,
+    screens: ['intake'],
+  },
+  {
+    stage: 2,
+    short: 'Extract + Dup',
+    capability: 'Extraction & Duplicate Detection',
+    targetScreen: 'extraction' as const,
+    screens: ['extraction', 'duplicate_detection'],
+  },
+  {
+    stage: 3,
+    short: 'Context + Patrol',
+    capability: 'Understanding & Cyber Patrolling',
+    targetScreen: 'assessment' as const,
+    screens: ['assessment', 'ops_desk', 'intel_queue', 'indicator_register', 'concept_overview'],
+  },
+  {
+    stage: 4,
+    short: 'Strategy + Risk',
+    capability: 'Adaptive Plan & Risk Scoring',
+    targetScreen: 'planning' as const,
+    screens: ['planning', 'risk_scoring'],
+  },
+  {
+    stage: 5,
+    short: 'Analyse + Map',
+    capability: 'Controlled Analysis & Scam Network',
+    targetScreen: 'txn_analysis' as const,
+    screens: ['url_analysis', 'reassessment_alt', 'txn_analysis', 'reassessment_final', 'scam_network', 'correlation_review'],
+  },
+  {
+    stage: 6,
+    short: 'Report + CER',
+    capability: 'Evidence Intelligence & Dossier',
+    targetScreen: 'dossier' as const,
+    screens: ['evidence_register', 'relationships', 'dossier'],
+  },
+  {
+    stage: 7,
+    short: 'Officer Review',
+    capability: 'Accountability & Authorised Outcomes',
+    targetScreen: 'officer_review' as const,
+    screens: ['officer_review', 'security_audit'],
+  },
 ] as const;

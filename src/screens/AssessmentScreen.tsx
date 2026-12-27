@@ -5,14 +5,26 @@ import {
   Clock,
   Eye,
   HelpCircle,
+  PauseCircle,
+  Radar,
 } from 'lucide-react';
 import { ActionBar } from '../components/ActionBar';
 import { ReliabilityBadge } from '../components/ReliabilityBadge';
 import { INITIAL_ASSESSMENT, TIMELINE_EVENTS } from '../data/caseData';
+import { INTEL_RECORDS } from '../data/patrolData';
 import { useInvestigation } from '../state/InvestigationContext';
 
 export function AssessmentScreen() {
-  const { state, navigate, openEvidenceModal, openReferenceModal } = useInvestigation();
+  const {
+    state,
+    navigate,
+    openEvidenceModal,
+    openReferenceModal,
+    setInfoGapFlagged,
+    submitAdditionalOfficerInfo,
+    toggleAssessmentPaused,
+  } = useInvestigation();
+  const [officerInfoDraft, setOfficerInfoDraft] = useState(state.additionalOfficerInfo || '');
   const [selectedInfo, setSelectedInfo] = useState<{
     id: string;
     text: string;
@@ -261,6 +273,103 @@ export function AssessmentScreen() {
               ))}
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* Integrated Stage 3 Capability: Cyber Patrolling Intelligence */}
+      <div className="panel panel-accent">
+        <div className="panel-header">
+          <h3 className="panel-title">
+            <Radar size={14} color="var(--accent)" />
+            Stage 3 Integrated Feed — Cyber Patrolling Intelligence Context
+          </h3>
+          <button
+            type="button"
+            className="btn btn-sm"
+            onClick={() => navigate('intel_queue')}
+          >
+            Inspect Patrol Queue ({INTEL_RECORDS.length})
+          </button>
+        </div>
+        <div className="panel-body-compact" style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
+          Approved synthetic feeds linked to this case: <span className="mono" style={{ color: 'var(--text-primary)' }}>INT-2026-101</span> (advisory citing{' '}
+          <span className="mono">acme-bank-support.test</span>), <span className="mono" style={{ color: 'var(--text-primary)' }}>INT-2026-104</span> (official baseline{' '}
+          <span className="mono">acme-bank.test</span>), and <span className="mono" style={{ color: 'var(--text-primary)' }}>INT-2026-103</span> (prior financial alert{' '}
+          <span className="mono">PRIOR-SYN-089</span>). External live threat feeds are simulated only.
+        </div>
+      </div>
+
+      {/* Mandatory Decision Loop: Is there enough information to proceed? */}
+      <div className={`panel ${state.infoGapFlagged || state.assessmentPaused ? 'panel-amber' : ''}`}>
+        <div className="panel-header">
+          <h3 className="panel-title">
+            <HelpCircle size={14} color="#f0be6a" />
+            Decision Gate — Is There Sufficient Information to Proceed?
+          </h3>
+          <div className="row" style={{ gap: 6 }}>
+            <button
+              type="button"
+              className={`btn btn-sm ${state.infoGapFlagged ? 'btn-amber' : ''}`}
+              onClick={() => setInfoGapFlagged(!state.infoGapFlagged)}
+            >
+              {state.infoGapFlagged ? 'Hide Info Request' : 'Flag Insufficient Info'}
+            </button>
+            <button
+              type="button"
+              className={`btn btn-sm ${state.assessmentPaused ? 'btn-green' : ''}`}
+              onClick={() =>
+                toggleAssessmentPaused(
+                  !state.assessmentPaused,
+                  'Stage 3 pause — awaiting additional officer information or hosting records.'
+                )
+              }
+            >
+              <PauseCircle size={12} />
+              {state.assessmentPaused ? 'Resume Assessment' : 'Pause Assessment'}
+            </button>
+          </div>
+        </div>
+        <div className="panel-body stack-sm" style={{ fontSize: 12 }}>
+          {state.infoGapFlagged ? (
+            <>
+              <div style={{ color: '#f0be6a' }}>
+                <strong>Loop Triggered — Additional Officer Input Requested:</strong> Supply any
+                missing complainant context, hosting detail, or note below, or keep the assessment
+                paused until external records arrive lawfully.
+              </div>
+              <textarea
+                rows={2}
+                className="textarea"
+                placeholder="e.g. Complainant confirmed message arrived via SMS; bank KYC request drafted separately."
+                value={officerInfoDraft}
+                onChange={(e) => setOfficerInfoDraft(e.target.value)}
+              />
+              <div className="row-wrap">
+                <button
+                  type="button"
+                  className="btn btn-primary btn-sm"
+                  disabled={!officerInfoDraft.trim()}
+                  onClick={() => submitAdditionalOfficerInfo(officerInfoDraft)}
+                >
+                  Save Officer Context &amp; Clear Gap
+                </button>
+                <span className="muted" style={{ fontSize: 11 }}>
+                  Logged to Audit History — does not fabricate missing technical records.
+                </span>
+              </div>
+            </>
+          ) : (
+            <div style={{ color: 'var(--text-secondary)' }}>
+              {state.additionalOfficerInfo ? (
+                <>
+                  <strong style={{ color: '#69cf9f' }}>Officer Context Added:</strong>{' '}
+                  {state.additionalOfficerInfo}
+                </>
+              ) : (
+                'Sufficient submitted information exists to evaluate a bounded Stage 4 analysis strategy — though missing registrar/KYC gaps remain documented.'
+              )}
+            </div>
+          )}
         </div>
       </div>
 
